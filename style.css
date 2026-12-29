@@ -1,0 +1,1048 @@
+:root {
+  --pastel-blue: #A3C1DA;
+  --dusty-soft: #DCE8F3;
+  --slate-blue: #36506B;
+  --text-muted: #5C7288;
+  --ivory: #F8FAFC;
+  --cream: #FFFDF9;
+  --gold-soft: #C5B398;
+  --border-soft: #D6E3EF;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  font-family: "Montserrat", sans-serif;
+  background-color: var(--ivory);
+  color: var(--slate-blue);
+  overflow-x: hidden;
+}
+
+body.locked {
+  overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
+}
+
+/* =========================================
+   1. HERO: HALAMAN ASLI + VIDEO INTRO
+   ========================================= */
+.hero-video {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--dusty-soft);
+}
+
+.hero-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.scene-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.scene-boat {
+  position: absolute;
+  width: 115px;
+  bottom: 24%;
+  left: 16%;
+  z-index: 2;
+  animation: boatFloat 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes boatFloat {
+  0%, 100% { transform: translate(0, 0) rotate(-1.5deg); }
+  50%      { transform: translate(12px, -5px) rotate(1.5deg); }
+}
+
+.scene-trees {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  z-index: 3;
+  transform-origin: top center;
+  animation: treeSway 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes treeSway {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(0.8deg); }
+}
+
+.scene-frame-wrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.96);
+  width: min(82vw, 340px);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+#hero-video.is-finished .scene-frame-wrap {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.scene-frame {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 6px 18px rgba(72, 102, 130, 0.16));
+}
+
+.scene-text {
+  position: absolute;
+  inset: 14% 12%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.scene-eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  color: #5c7c99;
+  margin-bottom: 10px;
+}
+
+.scene-names {
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(2.4rem, 9.5vw, 3.3rem);
+  font-weight: 400;
+  color: var(--slate-blue);
+  line-height: 1.05;
+  margin: 0 0 12px;
+}
+
+.scene-names span {
+  font-size: 0.72em;
+  color: #8fa9c2;
+}
+
+.scene-date {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #4f6d8a;
+}
+
+#introVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 5;
+  opacity: 1;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#hero-video.is-finished #introVideo {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.live-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.hero-video.is-live .live-layer {
+  opacity: 1;
+}
+
+.live-lottie {
+  z-index: 6;
+  overflow: hidden;
+}
+
+.lottie-flyer {
+  position: absolute;
+  will-change: transform, opacity;
+  pointer-events: none;
+  filter: saturate(0.75) brightness(1.06) drop-shadow(0 2px 6px rgba(92, 124, 153, 0.22));
+}
+
+.lottie-flyer.pastel-light {
+  filter: saturate(0.5) brightness(1.18) drop-shadow(0 2px 5px rgba(92, 124, 153, 0.18));
+}
+
+.lottie-flyer.is-bird {
+  filter: saturate(0.6) brightness(1.08) drop-shadow(0 2px 5px rgba(92, 124, 153, 0.2));
+}
+
+.live-flowers {
+  z-index: 7;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.flower-sway {
+  width: 105%;
+  height: auto;
+  display: block;
+  transform-origin: bottom center;
+  animation: gentleSway 5.5s ease-in-out infinite;
+}
+
+@keyframes gentleSway {
+  0%, 100% { transform: rotate(-0.8deg) translateY(0); }
+  50%      { transform: rotate(0.9deg) translateY(-4px); }
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  text-align: center;
+  color: var(--slate-blue);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: rgba(255, 253, 249, 0.88);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 8px 18px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(163, 193, 218, 0.65);
+  box-shadow: 0 4px 14px rgba(54, 80, 107, 0.16);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+.scroll-hint.show {
+  opacity: 1;
+}
+
+.scroll-arrow {
+  width: 9px;
+  height: 9px;
+  border-right: 1.8px solid var(--slate-blue);
+  border-bottom: 1.8px solid var(--slate-blue);
+  margin: 5px auto 0;
+  transform: rotate(45deg);
+  animation: arrowBounce 1.4s ease-in-out infinite;
+}
+
+@keyframes arrowBounce {
+  0%, 100% { transform: translateY(0) rotate(45deg); }
+  50%      { transform: translateY(4px) rotate(45deg); }
+}
+
+
+/* =========================================
+   2. COVER AWAL (CINEMATIC MINIMAL, TANPA KOTAK PUTIH)
+   ========================================= */
+.cover-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  overflow: hidden;
+  background-color: #241d17;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.85s ease, visibility 0.85s ease;
+}
+
+body.is-opening .cover-layer {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cover-photo-full {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  z-index: 1;
+  animation: coverSlowZoom 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes coverSlowZoom {
+  0%   { transform: scale(1); }
+  100% { transform: scale(1.06); }
+}
+
+/* Gradasi gelap hangat halus hanya di bagian bawah agar foto & teks menyatu */
+.cover-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(24, 19, 15, 0.0) 0%,
+    rgba(24, 19, 15, 0.0) 46%,
+    rgba(24, 19, 15, 0.55) 70%,
+    rgba(24, 19, 15, 0.88) 100%
+  );
+}
+
+.cover-lottie {
+  position: absolute;
+  top: 12%;
+  right: 8%;
+  width: 50px;
+  height: 50px;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.85;
+  animation: butterflyDrift 7s ease-in-out infinite alternate;
+}
+
+@keyframes butterflyDrift {
+  0%   { transform: translate(0, 0) rotate(-6deg); }
+  100% { transform: translate(-14px, 12px) rotate(6deg); }
+}
+
+.cover-bottom {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  padding: 0 24px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: coverFadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes coverFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.cover-title-bottom {
+  text-align: center;
+}
+
+.cover-top-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.32em;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.cover-top-names {
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(2.5rem, 10.5vw, 3.3rem);
+  font-weight: 400;
+  color: #FFFFFF;
+  line-height: 1.05;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+.cover-top-names span {
+  font-size: 0.72em;
+  color: #E3D3BA;
+}
+
+.cover-top-date {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.88);
+  margin-top: 2px;
+}
+
+/* Hapus kotak putih tebal -> jadi transparan elegan menyatu dengan foto */
+.cover-glass-bar {
+  width: 100%;
+  max-width: 300px;
+  padding: 12px 0 0;
+  margin-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  text-align: center;
+}
+
+.cover-guest-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 2px;
+}
+
+.cover-guest {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.38rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-bottom: 16px;
+}
+
+/* Tombol khusus cover: kaca transparan dengan garis tipis elegan */
+.btn-cover {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  padding: 11px 28px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-cover:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* =========================================
+   TOMBOL (DIPASTIKAN RAPI DI SEMUA BAGIAN)
+   ========================================= */
+.btn-primary {
+  display: inline-block;
+  background: var(--slate-blue);
+  color: #FFFFFF;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(54, 80, 107, 0.22);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.btn-cover {
+  width: 100%;
+  max-width: 220px;
+  animation: btnSoftPulse 3s ease-in-out infinite;
+}
+
+@keyframes btnSoftPulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.03); }
+}
+
+.btn-outline {
+  display: inline-block;
+  text-decoration: none;
+  background: #FFFFFF;
+  color: var(--slate-blue);
+  border: 1px solid var(--pastel-blue);
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  margin-top: 14px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btn-outline:hover {
+  background: var(--pastel-blue);
+  color: #FFFFFF;
+}
+
+.btn-copy {
+  background: #E8F0F7;
+  color: var(--slate-blue);
+  border: 1px solid var(--pastel-blue);
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* =========================================
+   3. HALAMAN UTAMA (VARIASI BACKGROUND & MOTIF)
+   ========================================= */
+.main-content {
+  max-width: 520px;
+  margin: 0 auto;
+  background: var(--cream);
+  min-height: 100vh;
+}
+
+.section {
+  position: relative;
+  padding: 56px 24px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.section-lottie {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.section > .reveal,
+.section > .couple-box {
+  position: relative;
+  z-index: 2;
+}
+
+/* Variasi Background tiap Section */
+.bg-plain-white {
+  background: #FFFFFF;
+}
+
+.bg-plain-soft {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFD 100%);
+}
+
+.bg-pattern-dots {
+  background-color: #F4F8FC;
+  background-image: radial-gradient(rgba(163, 193, 218, 0.45) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.bg-pattern-grid {
+  background-color: #FFFFFF;
+  background-image:
+    linear-gradient(rgba(163, 193, 218, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(163, 193, 218, 0.14) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.bg-pattern-floral {
+  background-color: #EEF4FA;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(197, 179, 152, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(163, 193, 218, 0.28) 0%, transparent 50%);
+}
+
+.bg-scenery-soft {
+  background:
+    linear-gradient(180deg, rgba(244, 248, 252, 0.88), rgba(232, 240, 247, 0.9)),
+    url("assets/bg-scenery.jpg") center/cover no-repeat;
+}
+
+/* Animasi Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-up {
+  transform: translateY(28px);
+}
+
+.reveal-zoom {
+  transform: scale(0.92);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+/* Ornamen Pembatas */
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 auto 16px;
+  color: var(--gold-soft);
+  font-size: 1.05rem;
+  max-width: 170px;
+}
+
+.ornament-divider::before,
+.ornament-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+}
+
+.eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  color: var(--gold-soft);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2rem;
+  color: var(--slate-blue);
+  margin-bottom: 12px;
+}
+
+.section-desc {
+  font-size: 0.84rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.quote-text {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-muted);
+  margin: 12px 0;
+}
+
+/* Mempelai & Foto */
+.person-card {
+  padding: 12px 0;
+}
+
+.photo-frame {
+  width: 165px;
+  height: 210px;
+  margin: 0 auto 14px;
+  padding: 6px;
+  border-radius: 999px 999px 18px 18px;
+  border: 1.5px solid var(--gold-soft);
+  background: var(--ivory);
+  box-shadow: 0 10px 24px rgba(54, 80, 107, 0.12);
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 999px 999px 12px 12px;
+  display: block;
+}
+
+.person-card h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.55rem;
+  color: var(--slate-blue);
+  margin-bottom: 4px;
+}
+
+.person-card p {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.couple-box .amp {
+  display: block;
+  font-family: "Great Vibes", cursive;
+  font-size: 2.3rem;
+  margin: 14px 0;
+  color: var(--gold-soft);
+}
+
+/* Countdown */
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.cd-box {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 14px 6px;
+  box-shadow: 0 6px 16px rgba(54, 80, 107, 0.06);
+}
+
+.cd-box span {
+  display: block;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: var(--slate-blue);
+}
+
+.cd-box small {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+/* Detail Acara */
+.event-card {
+  background: #fff;
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  padding: 28px 20px;
+  box-shadow: 0 10px 24px rgba(54, 80, 107, 0.06);
+}
+
+.event-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  color: var(--slate-blue);
+  background: #E8F0F7;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.event-date {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--slate-blue);
+  margin-bottom: 4px;
+}
+
+.event-time {
+  font-size: 0.82rem;
+  color: var(--gold-soft);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.event-address {
+  font-size: 0.84rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+/* Love Story */
+.timeline {
+  text-align: left;
+  border-left: 1.5px solid var(--pastel-blue);
+  padding-left: 18px;
+  margin: 20px auto 0;
+  max-width: 380px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 22px;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  border: 2px solid #fff;
+}
+
+.tl-year {
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  color: var(--gold-soft);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.timeline-item h4 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.25rem;
+  color: var(--slate-blue);
+  margin: 2px 0 4px;
+}
+
+.timeline-item p {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Galeri */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.gallery-img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--border-soft);
+  display: block;
+}
+
+/* Wedding Gift */
+.gift-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 20px 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 20px rgba(54, 80, 107, 0.06);
+}
+
+.gift-bank {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--gold-soft);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.gift-number {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--slate-blue);
+  letter-spacing: 0.05em;
+}
+
+.gift-name {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+/* RSVP */
+.rsvp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.rsvp-form input[type="text"],
+.rsvp-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  background: #fff;
+}
+
+.radio-group {
+  display: flex;
+  gap: 18px;
+  font-size: 0.84rem;
+  color: var(--slate-blue);
+}
+
+.ucapan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.ucapan-item {
+  background: #fff;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.ucapan-item strong {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--slate-blue);
+  margin-bottom: 4px;
+}
+
+.ucapan-badge {
+  font-size: 0.65rem;
+  background: #E8F0F7;
+  color: var(--slate-blue);
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 6px;
+  font-weight: 600;
+}
+
+.ucapan-item p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* =========================================
+   FOOTER PENUTUP DENGAN FOTO MEMPELAI
+   ========================================= */
+.footer-section {
+  position: relative;
+  background: linear-gradient(180deg, #E8F0F7 0%, #DCE8F3 100%);
+  padding: 52px 24px 64px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.footer-photo-wrap {
+  width: 190px;
+  height: 240px;
+  margin: 0 auto 22px;
+  padding: 6px;
+  border-radius: 999px 999px 18px 18px;
+  border: 1.5px solid var(--gold-soft);
+  background: var(--cream);
+  box-shadow: 0 12px 28px rgba(54, 80, 107, 0.14);
+}
+
+.footer-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 999px 999px 12px 12px;
+  display: block;
+}
+
+.footer-content {
+  position: relative;
+  z-index: 2;
+}
+
+.footer-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  max-width: 340px;
+  margin: 0 auto 14px;
+}
+
+.footer-salutation {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.footer-names {
+  font-family: "Great Vibes", cursive;
+  font-size: 2.6rem;
+  font-weight: 400;
+  color: var(--slate-blue);
+  line-height: 1.1;
+}
+
+.footer-names span {
+  font-size: 0.72em;
+  color: var(--gold-soft);
+}
+
+.footer-sub {
+  font-size: 0.74rem;
+  letter-spacing: 0.24em;
+  color: var(--slate-blue);
+  opacity: 0.75;
+  margin-top: 8px;
+}
+
+
+/* =========================================
+   TOMBOL MUSIK MELAYANG & BERPUTAR
+   ========================================= */
+.music-btn {
+  position: fixed;
+  right: 18px;
+  bottom: 22px;
+  z-index: 55;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-soft);
+  background: rgba(255, 253, 249, 0.92);
+  color: var(--slate-blue);
+  box-shadow: 0 6px 18px rgba(54, 80, 107, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease, transform 0.2s ease;
+}
+
+.music-btn.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.music-icon {
+  font-size: 1.15rem;
+  line-height: 1;
+  display: inline-block;
+}
+
+.music-btn.playing .music-icon {
+  animation: musicSpin 4s linear infinite;
+}
+
+.music-btn:not(.playing) {
+  opacity: 0.72;
+}
+
+@keyframes musicSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}

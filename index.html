@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wedding of Niken &amp; Ronanda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+
+  <!-- HERO: HALAMAN ASLI DARI ASSETS + VIDEO INTRO -->
+  <section id="hero-video" class="hero-video">
+    <div class="hero-stage">
+      <img src="assets/bg-scenery.jpg" alt="" class="scene-bg" />
+      <img src="assets/boat.png" alt="" class="scene-boat" />
+      <img src="assets/fg-trees.png" alt="" class="scene-trees" />
+
+      <div class="scene-frame-wrap">
+        <img src="assets/frame-ornament.png" alt="" class="scene-frame" />
+        <div class="scene-text">
+          <p class="scene-eyebrow">THE WEDDING OF</p>
+          <h1 class="scene-names">Niken<br /><span>&amp;</span><br />Ronanda</h1>
+          <p class="scene-date">Minggu, 10 Januari 2027</p>
+        </div>
+      </div>
+    </div>
+
+    <video id="introVideo" playsinline muted preload="auto">
+      <source src="assets/intro.mp4" type="video/mp4" />
+    </video>
+
+    <div id="liveLottie" class="live-layer live-lottie" aria-hidden="true"></div>
+
+    <div class="live-layer live-flowers" aria-hidden="true">
+      <img src="assets/fg-flowers.png" alt="" class="flower-sway" />
+    </div>
+
+    <div id="scrollHint" class="scroll-hint">
+      <span>Scroll ke bawah</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- COVER AWAL: FULL-SCREEN (TEKS DI BAWAH, WAJAH BEBAS) -->
+  <div id="cover-layer" class="cover-layer">
+    <img src="assets/cover.jpg" alt="Niken &amp; Ronanda" class="cover-photo-full" />
+
+    <div class="cover-vignette"></div>
+
+    <div class="cover-lottie" data-lottie="assets/Butterfly.json" aria-hidden="true"></div>
+
+    <!-- Semua teks dipindah ke bawah agar wajah di atas 100% bersih -->
+    <div class="cover-bottom">
+      <div class="cover-title-bottom">
+        <p class="cover-top-label">THE WEDDING OF</p>
+        <h2 class="cover-top-names">Niken <span>&amp;</span> Ronanda</h2>
+        <p class="cover-top-date">Minggu, 10 Januari 2027</p>
+      </div>
+
+      <div class="cover-glass-bar">
+        <p class="cover-guest-label">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+        <p id="guestName" class="cover-guest">Tamu Undangan</p>
+        <button id="openBtn" class="btn-primary btn-cover" type="button">Buka Undangan</button>
+      </div>
+    </div>
+  </div>
+
+
+  
+  <!-- HALAMAN UTAMA UNDANGAN -->
+  <main id="main-content" class="main-content">
+
+    <!-- 1. AYAT SUCI (Motif Garis Halus) -->
+    <section class="section quote-section bg-pattern-dots">
+      <div class="reveal reveal-up">
+        <div class="ornament-divider"><span>&#10047;</span></div>
+        <p class="eyebrow">QS. AR-RUM : 21</p>
+        <p class="quote-text">
+          "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
+        </p>
+        <div class="ornament-divider"><span>&#10047;</span></div>
+      </div>
+    </section>
+
+    <!-- 2. MEMPELAI & FOTO (Putih Bersih + Aksen Bunga Sudut) -->
+    <section class="section couple-section bg-plain-soft">
+      <!-- Kupu-kupu/burung halus di dalam section -->
+      <div class="section-lottie" data-lottie="assets/Butterfly.json" style="top: 12px; right: 12px; width: 65px;"></div>
+
+      <div class="reveal reveal-up">
+        <p class="eyebrow">WALIMATUL URSY</p>
+        <h2 class="section-title">Assalamu'alaikum Wr. Wb.</h2>
+        <p class="section-desc">
+          Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan kami:
+        </p>
+      </div>
+
+      <div class="couple-box">
+        <div class="person-card reveal reveal-zoom">
+          <div class="photo-frame">
+            <img src="assets/pria.jpg" alt="Ronanda Apriyandi, S.IP." />
+          </div>
+          <h3>Ronanda Apriyandi, S.IP.</h3>
+          <p>Putra kedua dari<br />Bapak Hendi &amp; Ibu Heni Hendrawati</p>
+        </div>
+
+        <span class="amp reveal reveal-up">&amp;</span>
+
+        <div class="person-card reveal reveal-zoom">
+          <div class="photo-frame">
+            <img src="assets/wanita.jpg" alt="Niken Deliana Salsa" />
+          </div>
+          <h3>Niken Deliana Salsa</h3>
+          <p>Putri pertama dari<br />Bapak Ade Sudirman &amp; Ibu Siti Nurhaetunah</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. COUNTDOWN (Background Pemandangan Soft Transparan) -->
+    <section class="section countdown-section bg-scenery-soft">
+      <div class="section-lottie" data-lottie="assets/flying bird.json" style="top: 6px; left: 0; width: 100%; opacity: 0.75;"></div>
+      <div class="reveal reveal-up">
+        <p class="eyebrow">MENUJU HARI BAHAGIA</p>
+        <h2 class="section-title">Save The Date</h2>
+        <div id="countdown" class="countdown-grid">
+          <div class="cd-box"><span id="cd-days">00</span><small>Hari</small></div>
+          <div class="cd-box"><span id="cd-hours">00</span><small>Jam</small></div>
+          <div class="cd-box"><span id="cd-mins">00</span><small>Menit</small></div>
+          <div class="cd-box"><span id="cd-secs">00</span><small>Detik</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DETAIL ACARA (Motif Kotak Halus Pastel) -->
+    <section class="section event-section bg-pattern-grid">
+      <div class="reveal reveal-up">
+        <div class="ornament-divider"><span>&#10047;</span></div>
+        <h2 class="section-title">Detail Acara</h2>
+        <div class="event-card">
+          <p class="event-badge">AKAD &amp; RESEPSI</p>
+          <p class="event-date">Minggu, 10 Januari 2027</p>
+          <p class="event-time">08.00 WIB – Selesai</p>
+          <p class="event-address">
+            Kp. Kadujajar, RT/RW 002/002<br />
+            Des. Kadujajar, Kec. Malingping<br />
+            Kab. Lebak - Banten
+          </p>
+          <div class="event-actions">
+            <a href="https://maps.google.com/?q=Malingping+Utara,+Lebak,+Banten" target="_blank" rel="noopener" class="btn-outline">Lihat Lokasi Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOVE STORY (Nuansa Dusty Blue Lembut + Kupu-kupu) -->
+    <section class="section story-section bg-pattern-floral">
+      <div class="section-lottie" data-lottie="assets/butterfly rotated.json" style="bottom: 18px; left: 14px; width: 60px;"></div>
+      <div class="reveal reveal-up">
+        <p class="eyebrow">PERJALANAN KAMI</p>
+        <h2 class="section-title">Love Story</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="tl-year">Pertemuan</span>
+            <h4>Awal Bertemu</h4>
+            <p>Dipertemukan secara sederhana hingga akhirnya saling mengenal dan bertukar cerita.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="tl-year">Komitmen</span>
+            <h4>Menjalin Kasih</h4>
+            <p>Berjalan bersama melewati suka dan duka, saling menguatkan dalam setiap langkah.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="tl-year">Januari 2027</span>
+            <h4>Menuju Halal</h4>
+            <p>Dengan penuh rasa syukur, kami memantapkan hati untuk melangkah ke jenjang pernikahan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. GALERI FOTO (Polos Putih Elegan) -->
+    <section class="section gallery-section bg-plain-white">
+      <div class="reveal reveal-up">
+        <p class="eyebrow">MOMEN BAHAGIA</p>
+        <h2 class="section-title">Galeri Kami</h2>
+        <div class="gallery-grid">
+          <img src="assets/gallery-1.jpg" alt="Prewedding 1" class="gallery-img reveal reveal-zoom" />
+          <img src="assets/gallery-2.jpg" alt="Prewedding 2" class="gallery-img reveal reveal-zoom" />
+          <img src="assets/gallery-3.jpg" alt="Prewedding 3" class="gallery-img reveal reveal-zoom" />
+          <img src="assets/gallery-4.jpg" alt="Prewedding 4" class="gallery-img reveal reveal-zoom" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. WEDDING GIFT (AMPLOP DIGITAL) -->
+    <section class="section gift-section bg-scenery-soft">
+      <div class="reveal reveal-up">
+        <div class="ornament-divider"><span>&#10047;</span></div>
+        <p class="eyebrow">TANDA KASIH</p>
+        <h2 class="section-title">Wedding Gift</h2>
+        <p class="section-desc">
+          Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat mengirimkan kado secara digital melalui rekening berikut:
+        </p>
+
+        <div class="gift-card">
+          <p class="gift-bank">BCA</p>
+          <p class="gift-number" id="rek1">5422070940</p>
+          <p class="gift-name">a.n. Ronanda Apriyandi</p>
+          <button type="button" class="btn-copy" data-copy="5422070940">Salin No. Rekening</button>
+        </div>
+
+        <div class="gift-card">
+          <p class="gift-bank">SeaBank</p>
+          <p class="gift-number" id="rek2">9013 0329 6499</p>
+          <p class="gift-name">a.n. Niken Deliana Salsa</p>
+          <button type="button" class="btn-copy" data-copy="9013 0329 6499">Salin No. Rekening</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. RSVP & UCAPAN (SUPABASE) -->
+    <section class="section rsvp-section bg-pattern-dots">
+      <div class="reveal reveal-up">
+        <div class="ornament-divider"><span>&#10047;</span></div>
+        <h2 class="section-title">Konfirmasi Kehadiran &amp; Ucapan</h2>
+        <p class="section-desc">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+        <form id="rsvpForm" class="rsvp-form">
+          <input type="text" id="rsvpName" placeholder="Nama Anda" required />
+          <div class="radio-group">
+            <label><input type="radio" name="status" value="Hadir" checked /> Hadir</label>
+            <label><input type="radio" name="status" value="Tidak Hadir" /> Tidak Hadir</label>
+          </div>
+          <textarea id="rsvpMsg" rows="3" placeholder="Tulis ucapan & doa..."></textarea>
+          <button type="submit" class="btn-primary">Kirim Ucapan</button>
+        </form>
+        <div id="ucapanList" class="ucapan-list"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER PENUTUP DENGAN FOTO MEMPELAI -->
+    <footer class="footer-section">
+      <div class="footer-photo-wrap reveal reveal-zoom">
+        <img src="assets/cover.jpg" alt="Niken &amp; Ronanda" class="footer-photo" />
+      </div>
+      <div class="footer-content reveal reveal-up">
+        <div class="ornament-divider"><span>&#10047;</span></div>
+        <p class="footer-desc">
+          Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+        </p>
+        <p class="footer-salutation">Kami yang berbahagia,</p>
+        <h3 class="footer-names">Niken <span>&amp;</span> Ronanda</h3>
+        <p class="footer-sub">10 . 01 . 2027</p>
+      </div>
+    </footer>
+
+
+  </main>
+    <!-- Musik Latar Undangan -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="assets/music.mp3" type="audio/mpeg" />
+  </audio>
+
+    <!-- Tombol Musik Melayang (Play / Pause) -->
+  <button id="musicBtn" class="music-btn" type="button" aria-label="Putar atau jeda musik">
+    <span class="music-icon">♫</span>
+  </button>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
