@@ -3,21 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="format-detection" content="telephone=no" />
   <title>The Wedding of Niken &amp; Ronanda</title>
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://undangan-niken-ronanda.vercel.app/" />
   <meta property="og:title" content="The Wedding of Niken Deliana Salsa & Ronanda Apriyandi, S.IP." />
   <meta property="og:description" content="Dengan penuh kebahagiaan, kami mengundang Anda untuk menghadiri acara pernikahan kami pada Minggu, 10 Januari 2027. Buka undangan untuk melihat detail acara." />
   <meta property="og:image" content="https://undangan-niken-ronanda.vercel.app/assets/cover.jpg" />
+  <meta property="og:image:secure_url" content="https://undangan-niken-ronanda.vercel.app/assets/cover.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://undangan-niken-ronanda.vercel.app/assets/cover.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
-
 </head>
 <body class="locked">
 
@@ -38,9 +41,16 @@
       </div>
     </div>
 
-    <video id="introVideo" playsinline muted preload="auto">
+   <!-- <video id="introVideo" playsinline muted preload="auto">
       <source src="assets/intro.mp4" type="video/mp4" />
-    </video>
+    </video> -->
+
+        <!-- PEMBUKAAN GUNUNGAN TERBELAH (PNG, TANPA VIDEO) -->
+    <div id="gununganGate" class="gunungan-gate" aria-hidden="true">
+      <div class="gunungan-half gunungan-left"></div>
+      <div class="gunungan-half gunungan-right"></div>
+    </div>
+
 
     <div id="liveLottie" class="live-layer live-lottie" aria-hidden="true"></div>
 
@@ -54,7 +64,7 @@
     </div>
   </section>
 
-  <!-- COVER AWAL: FULL-SCREEN (TEKS DI BAWAH, WAJAH BEBAS) -->
+  <!-- COVER AWAL: FULL-SCREEN (ASLI, TEKS DI BAWAH, WAJAH BEBAS) -->
   <div id="cover-layer" class="cover-layer">
     <img src="assets/cover.jpg" alt="Niken &amp; Ronanda" class="cover-photo-full" />
 
@@ -62,7 +72,6 @@
 
     <div class="cover-lottie" data-lottie="assets/Butterfly.json" aria-hidden="true"></div>
 
-    <!-- Semua teks dipindah ke bawah agar wajah di atas 100% bersih -->
     <div class="cover-bottom">
       <div class="cover-title-bottom">
         <p class="cover-top-label">THE WEDDING OF</p>
@@ -78,12 +87,10 @@
     </div>
   </div>
 
-
-  
   <!-- HALAMAN UTAMA UNDANGAN -->
   <main id="main-content" class="main-content">
 
-    <!-- 1. AYAT SUCI (Motif Garis Halus) -->
+    <!-- 1. AYAT SUCI -->
     <section class="section quote-section bg-pattern-dots">
       <div class="reveal reveal-up">
         <div class="ornament-divider"><span>&#10047;</span></div>
@@ -95,13 +102,13 @@
       </div>
     </section>
 
-    <!-- 2. MEMPELAI & FOTO (Putih Bersih + Aksen Bunga Sudut) -->
+    <!-- 2. MEMPELAI & FOTO -->
     <section class="section couple-section bg-plain-soft">
-      <!-- Kupu-kupu/burung halus di dalam section -->
+      <img src="assets/fg-trees-2.png" alt="" class="trees-deco" />
       <div class="section-lottie" data-lottie="assets/Butterfly.json" style="top: 12px; right: 12px; width: 65px;"></div>
 
       <div class="reveal reveal-up">
-        <p class="eyebrow">WALIMATUL URSY</p>
+        <p class="eyebrow">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
         <h2 class="section-title">Assalamu'alaikum Wr. Wb.</h2>
         <p class="section-desc">
           Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan kami:
@@ -127,9 +134,12 @@
           <p>Putri pertama dari<br />Bapak Ade Sudirman &amp; Ibu Siti Nurhaetunah</p>
         </div>
       </div>
+          <img src="assets/bottom-foliage.png" alt="" class="bottom-foliage-deco" />
+  </section>
+
     </section>
 
-    <!-- 3. COUNTDOWN (Background Pemandangan Soft Transparan) -->
+    <!-- 3. COUNTDOWN -->
     <section class="section countdown-section bg-scenery-soft">
       <div class="section-lottie" data-lottie="assets/flying bird.json" style="top: 6px; left: 0; width: 100%; opacity: 0.75;"></div>
       <div class="reveal reveal-up">
@@ -144,29 +154,43 @@
       </div>
     </section>
 
-    <!-- 4. DETAIL ACARA (Motif Kotak Halus Pastel) -->
+    <!-- 4. DETAIL ACARA -->
     <section class="section event-section bg-pattern-grid">
+      <img src="assets/fg-trees.png" alt="" class="trees-deco flip" />
+
       <div class="reveal reveal-up">
         <div class="ornament-divider"><span>&#10047;</span></div>
         <h2 class="section-title">Detail Acara</h2>
         <div class="event-card">
-          <p class="event-badge">AKAD &amp; RESEPSI</p>
+          <p class="event-badge">AKAD</p>
           <p class="event-date">Minggu, 10 Januari 2027</p>
-          <p class="event-time">08.00 WIB – Selesai</p>
+          <p class="event-time">08.00 WIB – 11.00 WIB</p>
+          <p class="event-address">
+            Kp. Kadujajar, RT/RW 002/002<br />
+            Des. Kadujajar, Kec. Malingping<br />
+            Kab. Lebak - Banten
+          </p>
+        </div>
+        <div class="event-card">
+          <p class="event-badge">RESEPSI</p>
+          <p class="event-date">Minggu, 10 Januari 2027</p>
+          <p class="event-time">11:00 WIB – Selesai</p>
           <p class="event-address">
             Kp. Kadujajar, RT/RW 002/002<br />
             Des. Kadujajar, Kec. Malingping<br />
             Kab. Lebak - Banten
           </p>
           <div class="event-actions">
-            <a href="https://maps.google.com/?q=Malingping+Utara,+Lebak,+Banten" target="_blank" rel="noopener" class="btn-outline">Lihat Lokasi Maps</a>
+            <a href="https://maps.app.goo.gl/gCZR3PuzWezyNvhH9?g_st=aw" target="_blank" rel="noopener" class="btn-outline">Lihat Lokasi Maps</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. LOVE STORY (Nuansa Dusty Blue Lembut + Kupu-kupu) -->
+    <!-- 5. LOVE STORY -->
     <section class="section story-section bg-pattern-floral">
+      <img src="assets/fg-trees.png" alt="" class="trees-deco" />
+
       <div class="section-lottie" data-lottie="assets/butterfly rotated.json" style="bottom: 18px; left: 14px; width: 60px;"></div>
       <div class="reveal reveal-up">
         <p class="eyebrow">PERJALANAN KAMI</p>
@@ -196,7 +220,7 @@
       </div>
     </section>
 
-    <!-- 6. GALERI FOTO (Polos Putih Elegan) -->
+    <!-- 6. GALERI FOTO -->
     <section class="section gallery-section bg-plain-white">
       <div class="reveal reveal-up">
         <p class="eyebrow">MOMEN BAHAGIA</p>
@@ -206,11 +230,15 @@
           <img src="assets/gallery-2.jpg" alt="Prewedding 2" class="gallery-img reveal reveal-zoom" />
           <img src="assets/gallery-3.jpg" alt="Prewedding 3" class="gallery-img reveal reveal-zoom" />
           <img src="assets/gallery-4.jpg" alt="Prewedding 4" class="gallery-img reveal reveal-zoom" />
+          <img src="assets/gallery-5.jpg" alt="Prewedding 4" class="gallery-img reveal reveal-zoom" />
+          <img src="assets/gallery-6.jpg" alt="Prewedding 4" class="gallery-img reveal reveal-zoom" />
+          <img src="assets/gallery-7.jpg" alt="Prewedding 4" class="gallery-img reveal reveal-zoom" />
+          <img src="assets/gallery-8.jpg" alt="Prewedding 4" class="gallery-img reveal reveal-zoom" />
         </div>
       </div>
     </section>
 
-    <!-- 7. WEDDING GIFT (AMPLOP DIGITAL) -->
+    <!-- 7. WEDDING GIFT (DESAIN KARTU ATM) -->
     <section class="section gift-section bg-scenery-soft">
       <div class="reveal reveal-up">
         <div class="ornament-divider"><span>&#10047;</span></div>
@@ -220,18 +248,38 @@
           Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat mengirimkan kado secara digital melalui rekening berikut:
         </p>
 
-        <div class="gift-card">
-          <p class="gift-bank">BCA</p>
-          <p class="gift-number" id="rek1">5422070940</p>
-          <p class="gift-name">a.n. Ronanda Apriyandi</p>
-          <button type="button" class="btn-copy" data-copy="5422070940">Salin No. Rekening</button>
-        </div>
+        <div class="gift-cards">
+          <!-- Kartu ATM BCA -->
+          <div class="atm-card atm-bca">
+            <div class="atm-top">
+              <div class="atm-chip"></div>
+              <span class="atm-bank">BCA</span>
+            </div>
+            <div class="atm-number" id="rek1">5422 0709 40</div>
+            <div class="atm-bottom">
+              <div class="atm-holder">
+                <span class="atm-label">Atas Nama</span>
+                <span class="atm-name">Ronanda Apriyandi</span>
+              </div>
+              <button type="button" class="btn-copy atm-copy" data-copy="5422070940">Salin</button>
+            </div>
+          </div>
 
-        <div class="gift-card">
-          <p class="gift-bank">SeaBank</p>
-          <p class="gift-number" id="rek2">9013 0329 6499</p>
-          <p class="gift-name">a.n. Niken Deliana Salsa</p>
-          <button type="button" class="btn-copy" data-copy="9013 0329 6499">Salin No. Rekening</button>
+          <!-- Kartu ATM SeaBank -->
+          <div class="atm-card atm-seabank">
+            <div class="atm-top">
+              <div class="atm-chip"></div>
+              <span class="atm-bank">SeaBank</span>
+            </div>
+            <div class="atm-number" id="rek2">9013 0329 6499</div>
+            <div class="atm-bottom">
+              <div class="atm-holder">
+                <span class="atm-label">Atas Nama</span>
+                <span class="atm-name">Niken Deliana Salsa</span>
+              </div>
+              <button type="button" class="btn-copy atm-copy" data-copy="901303296499">Salin</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -245,8 +293,8 @@
         <form id="rsvpForm" class="rsvp-form">
           <input type="text" id="rsvpName" placeholder="Nama Anda" required />
           <div class="radio-group">
-            <label><input type="radio" name="status" value="Hadir" checked /> Hadir</label>
-            <label><input type="radio" name="status" value="Tidak Hadir" /> Tidak Hadir</label>
+            <label><input type="radio" name="status" value="Hadir" checked /> <span>Hadir</span></label>
+            <label><input type="radio" name="status" value="Tidak Hadir" /> <span>Tidak Hadir</span></label>
           </div>
           <textarea id="rsvpMsg" rows="3" placeholder="Tulis ucapan & doa..."></textarea>
           <button type="submit" class="btn-primary">Kirim Ucapan</button>
@@ -271,18 +319,17 @@
       </div>
     </footer>
 
-
   </main>
-    <!-- Musik Latar Undangan -->
+
+  <!-- Musik Latar Undangan -->
   <audio id="bgMusic" loop preload="auto">
     <source src="assets/music.mp3" type="audio/mpeg" />
   </audio>
 
-    <!-- Tombol Musik Melayang (Play / Pause) -->
+  <!-- Tombol Musik Melayang (Play / Pause) -->
   <button id="musicBtn" class="music-btn" type="button" aria-label="Putar atau jeda musik">
     <span class="music-icon">♫</span>
   </button>
-
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
   <script src="script.js"></script>

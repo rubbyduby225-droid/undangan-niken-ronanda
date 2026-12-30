@@ -161,10 +161,14 @@ body.locked {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 30%; /* Sedikit angkat agar area teks samar di bawah terdorong keluar */
+  transform: scale(1.06);      /* Zoom tipis untuk memotong tepi bawah yang ada tulisan samar */
+  filter: brightness(1.04) contrast(0.96) saturate(0.88);
   z-index: 5;
   opacity: 1;
   transition: opacity 0.8s ease, visibility 0.8s ease;
 }
+
 
 #hero-video.is-finished #introVideo {
   opacity: 0;
@@ -204,12 +208,25 @@ body.locked {
   filter: saturate(0.6) brightness(1.08) drop-shadow(0 2px 5px rgba(92, 124, 153, 0.2));
 }
 
+/* Tampilkan bunga bawah sejak awal untuk menutup teks samar di video */
 .live-flowers {
   z-index: 7;
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  opacity: 0;
+  transform: translateY(36px) scale(0.96);
+  transition:
+    opacity 2.8s cubic-bezier(0.22, 1, 0.36, 1) 3.8s,
+    transform 3.2s cubic-bezier(0.22, 1, 0.36, 1) 3.8s;
 }
+
+body.is-opening .live-flowers {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+
 
 .flower-sway {
   width: 105%;
@@ -826,37 +843,120 @@ body.is-opening .cover-layer {
   display: block;
 }
 
-/* Wedding Gift */
-.gift-card {
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid var(--border-soft);
+/* =========================================
+   WEDDING GIFT: DESAIN KARTU ATM MODERN
+   ========================================= */
+.gift-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 340px;
+  margin: 10px auto 0;
+}
+
+.atm-card {
+  position: relative;
   border-radius: 16px;
-  padding: 20px 18px;
-  margin-bottom: 14px;
-  box-shadow: 0 8px 20px rgba(54, 80, 107, 0.06);
+  padding: 20px 22px;
+  color: #ffffff;
+  text-align: left;
+  box-shadow: 0 10px 24px rgba(54, 80, 107, 0.2);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.28);
 }
 
-.gift-bank {
+.atm-card::before {
+  content: "";
+  position: absolute;
+  top: -40%;
+  right: -25%;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.atm-bca {
+  background: linear-gradient(135deg, #2b4c6f 0%, #4b749f 100%);
+}
+
+.atm-seabank {
+  background: linear-gradient(135deg, #36506b 0%, #6b8cae 100%);
+}
+
+.atm-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.atm-chip {
+  width: 38px;
+  height: 28px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #e7d19f 0%, #c8a762 100%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.08);
+}
+
+.atm-bank {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+.atm-number {
+  font-family: "Montserrat", monospace;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  margin-bottom: 20px;
+  color: #ffffff;
+}
+
+.atm-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.atm-holder {
+  display: flex;
+  flex-direction: column;
+}
+
+.atm-label {
+  font-size: 0.56rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.8;
+  margin-bottom: 2px;
+}
+
+.atm-name {
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.atm-copy {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-family: "Montserrat", sans-serif;
   font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  color: var(--gold-soft);
-  font-weight: 600;
-  margin-bottom: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
-.gift-number {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 1.55rem;
-  font-weight: 600;
-  color: var(--slate-blue);
-  letter-spacing: 0.05em;
-}
-
-.gift-name {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  margin-bottom: 12px;
-}
 
 /* RSVP */
 .rsvp-form {
@@ -878,12 +978,32 @@ body.is-opening .cover-layer {
   background: #fff;
 }
 
+/* Perbaikan radio button agar sejajar & tidak kepotong di iPhone */
 .radio-group {
   display: flex;
-  gap: 18px;
+  align-items: center;
+  gap: 20px;
   font-size: 0.84rem;
   color: var(--slate-blue);
+  padding: 4px 2px;
 }
+
+.radio-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.radio-group input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--slate-blue);
+  vertical-align: middle;
+}
+
 
 .ucapan-list {
   display: flex;
@@ -1045,4 +1165,566 @@ body.is-opening .cover-layer {
 @keyframes musicSpin {
   from { transform: rotate(0deg); }
   to   { transform: rotate(360deg); }
+}
+
+/* =========================================
+   DEKORASI VARIATIF PER SECTION (DIAM + BERGERAK)
+   ========================================= */
+
+/* Reset dekorasi kembar sebelumnya */
+.main-content .section {
+  position: relative;
+  padding: 64px 24px;
+  border-bottom: none;
+  overflow: hidden;
+}
+
+.main-content .section::before,
+.main-content .section::after {
+  content: none;
+}
+
+/* ----- ANIMASI KEYFRAMES ----- */
+@keyframes swayLeaf {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  50%      { transform: rotate(4deg) translateY(-4px); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.35; }
+  50%      { transform: translate(6px, -8px) scale(1.08); opacity: 0.55; }
+}
+
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(197, 179, 152, 0.55); }
+  50%      { box-shadow: 0 0 0 7px rgba(197, 179, 152, 0); }
+}
+
+@keyframes shimmerCard {
+  0%   { transform: translateX(-120%) rotate(25deg); }
+  100% { transform: translateX(220%) rotate(25deg); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.9); }
+  50%      { opacity: 0.85; transform: scale(1.15); }
+}
+
+/* ----- 1. AYAT SUCI (DIAM, BERSIH & ADEM) ----- */
+.quote-section::before {
+  content: "";
+  position: absolute;
+  inset: 18px 18px;
+  border: 1px solid rgba(197, 179, 152, 0.45);
+  border-radius: 16px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.quote-section::after {
+  content: "";
+  position: absolute;
+  inset: 23px 23px;
+  border: 1px dashed rgba(163, 193, 218, 0.55);
+  border-radius: 12px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.quote-text {
+  max-width: 390px;
+  margin: 14px auto;
+  font-size: 1.06rem;
+  line-height: 1.85;
+  color: #36506B;
+}
+
+/* ----- 2. MEMPELAI (BERGERAK: RANTING DAUN BERGOYANG) ----- */
+.couple-section::before,
+.couple-section::after {
+  content: "";
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.65;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none'%3E%3Cpath d='M10 110 Q 28 58, 92 18' stroke='%238EA9C1' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M26 86 Q 8 72, 18 54 Q 34 66, 26 86 Z' fill='%23A3C1DA'/%3E%3Cpath d='M48 60 Q 30 46, 42 28 Q 58 40, 48 60 Z' fill='%23C5D6E6'/%3E%3Cpath d='M36 88 Q 58 96, 66 78 Q 48 72, 36 88 Z' fill='%23B8CCE0'/%3E%3Ccircle cx='94' cy='16' r='4' fill='%23FFFFFF' stroke='%23C5B398' stroke-width='1.2'/%3E%3Ccircle cx='94' cy='16' r='1.6' fill='%23C5B398'/%3E%3C/svg%3E");
+  transform-origin: bottom left;
+  animation: swayLeaf 5.5s ease-in-out infinite;
+}
+
+.couple-section::before {
+  bottom: 0;
+  left: -10px;
+}
+
+.couple-section::after {
+  top: 0;
+  right: -10px;
+  transform-origin: top right;
+  transform: rotate(180deg);
+  animation-delay: 1.5s;
+}
+
+/* ----- 3. COUNTDOWN (BERGERAK: AURA MENGAMBANG HALUS) ----- */
+.countdown-section::before,
+.countdown-section::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.countdown-section::before {
+  width: 140px;
+  height: 140px;
+  top: -30px;
+  left: -30px;
+  background: radial-gradient(circle, rgba(163, 193, 218, 0.45) 0%, transparent 70%);
+}
+
+.countdown-section::after {
+  width: 160px;
+  height: 160px;
+  bottom: -40px;
+  right: -30px;
+  background: radial-gradient(circle, rgba(197, 179, 152, 0.35) 0%, transparent 70%);
+  animation-delay: 2s;
+}
+
+.cd-box {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(197, 179, 152, 0.48);
+  box-shadow: 0 8px 18px rgba(54, 80, 107, 0.08);
+}
+
+/* ----- 4. DETAIL ACARA (DIAM: BINGKAI SUDUT EMAS + DAUN) ----- */
+.event-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(197, 179, 152, 0.65);
+  border-radius: 20px;
+  box-shadow:
+    0 0 0 5px rgba(220, 232, 243, 0.55),
+    0 12px 28px rgba(54, 80, 107, 0.08);
+}
+
+.event-section::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  width: 64px;
+  height: 64px;
+  pointer-events: none;
+  z-index: 1;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Cpath d='M6 58 V14 Q6 6 14 6 H58' stroke='%23C5B398' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='18' r='3' fill='%23A3C1DA'/%3E%3C/svg%3E");
+}
+
+.event-section::after {
+  content: "";
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  width: 64px;
+  height: 64px;
+  pointer-events: none;
+  z-index: 1;
+  transform: rotate(180deg);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Cpath d='M6 58 V14 Q6 6 14 6 H58' stroke='%23C5B398' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='18' r='3' fill='%23A3C1DA'/%3E%3C/svg%3E");
+}
+
+/* ----- 5. LOVE STORY (BERGERAK: TITIK TIMELINE BERDENYUT) ----- */
+.timeline {
+  border-left: 2px dashed rgba(163, 193, 218, 0.75);
+}
+
+.timeline-item {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(214, 227, 239, 0.9);
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: 0 6px 14px rgba(54, 80, 107, 0.05);
+}
+
+.timeline-item::before {
+  left: -25px;
+  top: 16px;
+  width: 11px;
+  height: 11px;
+  animation: pulseDot 2.2s ease-out infinite;
+}
+
+/* ----- 6. GALERI (DIAM: GAYA POLAROID RAPI) ----- */
+.gallery-img {
+  border: 4px solid #FFFFFF;
+  box-shadow: 0 8px 20px rgba(54, 80, 107, 0.14);
+  transition: transform 0.3s ease;
+}
+
+.gallery-img:hover {
+  transform: scale(1.03);
+}
+
+/* ----- 7. WEDDING GIFT: KILAU BERGERAK DI KARTU ATM ----- */
+.atm-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.atm-card::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: 0;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.22),
+    transparent
+  );
+  pointer-events: none;
+  animation: shimmerCard 4.5s ease-in-out infinite;
+}
+
+/* ----- 8. RSVP & FOOTER (KILAU BINTANG BERKELIP + BUNGA DIAM) ----- */
+.rsvp-section::before,
+.rsvp-section::after {
+  content: "✦";
+  position: absolute;
+  color: var(--gold-soft);
+  font-size: 16px;
+  pointer-events: none;
+  z-index: 1;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.rsvp-section::before {
+  top: 26px;
+  left: 24px;
+}
+
+.rsvp-section::after {
+  top: 52px;
+  right: 28px;
+  font-size: 12px;
+  animation-delay: 1.4s;
+}
+
+.footer-section::before,
+.footer-section::after {
+  content: "";
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  bottom: -10px;
+  pointer-events: none;
+  opacity: 0.7;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none'%3E%3Cpath d='M10 110 Q 28 58, 92 18' stroke='%238EA9C1' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M26 86 Q 8 72, 18 54 Q 34 66, 26 86 Z' fill='%23A3C1DA'/%3E%3Cpath d='M48 60 Q 30 46, 42 28 Q 58 40, 48 60 Z' fill='%23C5D6E6'/%3E%3Ccircle cx='94' cy='16' r='4' fill='%23FFFFFF' stroke='%23C5B398' stroke-width='1.2'/%3E%3C/svg%3E");
+}
+
+.footer-section::before { left: -12px; }
+.footer-section::after { right: -12px; transform: scaleX(-1); }
+
+/* =========================================
+   DEKORASI TAMBAHAN: RANTING POHON (FG-TREES)
+   ========================================= */
+.trees-deco {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.60;
+  transform-origin: top center;
+  animation: treesGentleSway 7s ease-in-out infinite;
+}
+
+.trees-deco.flip {
+  transform: scaleX(-1);
+  animation: treesGentleSwayFlip 7.5s ease-in-out infinite;
+}
+
+.trees-deco.bottom {
+  top: auto;
+  bottom: 0;
+  transform: scaleY(-1);
+  transform-origin: bottom center;
+  opacity: 0.45;
+  animation: none;
+}
+
+@keyframes treesGentleSway {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(0.9deg); }
+}
+
+@keyframes treesGentleSwayFlip {
+  0%, 100% { transform: scaleX(-1) rotate(0deg); }
+  50%      { transform: scaleX(-1) rotate(-0.9deg); }
+}
+
+/* =========================================
+   RESPONSIF EKSTRA UNTUK LAYAR HP KECIL
+   ========================================= */
+
+/* Agar tinggi ruang atas ranting pohon otomatis menyesuaikan lebar layar HP */
+.couple-section,
+.event-section,
+.story-section {
+  padding-top: clamp(92px, 28vw, 132px) !important;
+}
+
+@media (max-width: 390px) {
+  .main-content .section {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .section-title {
+    font-size: 1.75rem;
+  }
+
+  /* Countdown lebih lega di HP kecil */
+  .countdown-grid {
+    gap: 6px;
+  }
+
+  .cd-box {
+    padding: 12px 4px;
+  }
+
+  .cd-box span {
+    font-size: 1.45rem;
+  }
+
+  /* Kartu ATM tetap proporsional */
+  .atm-card {
+    padding: 16px 18px;
+  }
+
+  .atm-number {
+    font-size: 1.02rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* Galeri tetap rapi */
+  .gallery-img {
+    height: 160px;
+  }
+}
+
+/* Beri jarak rapi antar kartu AKAD & RESEPSI */
+.event-card {
+  margin-bottom: 18px;
+}
+
+.event-card:last-child {
+  margin-bottom: 0;
+}
+
+
+
+/* =========================================
+   PINTU GUNUNGAN TERBELAH (SANGAT PELAN & SEPERTI MASUK KE DALAM)
+   ========================================= */
+
+.gunungan-gate {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 1.2s ease 4.8s, visibility 1.2s ease 4.8s;
+}
+
+.gunungan-half {
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/gunungan.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: auto 88%;
+  will-change: transform, opacity;
+  /* Terbelah sangat perlahan (5.5 detik) sambil membesar seperti kamera masuk */
+  transition:
+    transform 5.5s cubic-bezier(0.25, 0.1, 0.25, 1) 0.4s,
+    opacity 2.2s ease 3.6s;
+}
+
+/* Belah tepat di tengah menjadi kiri & kanan */
+.gunungan-left {
+  clip-path: inset(0 50% 0 0);
+  transform-origin: left center;
+}
+
+.gunungan-right {
+  clip-path: inset(0 0 0 50%);
+  transform-origin: right center;
+}
+
+/* Efek membuka perlahan + zoom-in besar (seperti melangkah masuk ke dalam) */
+body.is-opening .gunungan-left {
+  transform: translateX(-85%) scale(1.65);
+  opacity: 0;
+}
+
+body.is-opening .gunungan-right {
+  transform: translateX(85%) scale(1.65);
+  opacity: 0;
+}
+
+body.is-opening .gunungan-gate {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* =========================================
+   URUTAN MUNCUL SATU PER SATU (SINEMATIK & TENANG)
+   ========================================= */
+
+/* Background awalnya agak jauh/kecil, lalu mendekat pelan seperti kamera masuk */
+.hero-stage .scene-bg {
+  transform: scale(1.0);
+  transition: transform 6.5s cubic-bezier(0.22, 1, 0.36, 1) 0.4s;
+}
+
+.hero-stage .scene-boat {
+  opacity: 0;
+  transform: translateX(-34px) scale(0.96);
+  transition: opacity 1.8s ease 2.4s, transform 2.2s ease 2.4s;
+}
+
+.hero-stage .scene-trees {
+  opacity: 0;
+  transform: translateY(-28px) scale(1.08);
+  transition: opacity 1.8s ease 3.0s, transform 2.2s cubic-bezier(0.22, 1, 0.36, 1) 3.0s;
+}
+
+.hero-stage .scene-frame-wrap {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.8);
+  transition: opacity 1.6s ease 3.8s, transform 2.0s cubic-bezier(0.22, 1, 0.36, 1) 3.8s;
+}
+
+.live-flowers {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 1.8s ease 4.2s, transform 1.8s ease 4.2s;
+}
+
+/* Teks di dalam bingkai muncul paling akhir satu per satu */
+.hero-stage .scene-eyebrow {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1.0s ease 4.8s, transform 1.0s ease 4.8s;
+}
+
+.hero-stage .scene-names {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 1.3s ease 5.3s, transform 1.3s ease 5.3s;
+}
+
+.hero-stage .scene-date {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1.0s ease 6.0s, transform 1.0s ease 6.0s;
+}
+
+/* Kondisi Akhir setelah tombol Buka Undangan diklik */
+body.is-opening .hero-stage .scene-bg {
+  transform: scale(1.12);
+}
+
+body.is-opening .hero-stage .scene-boat {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+body.is-opening .hero-stage .scene-trees {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+body.is-opening .hero-stage .scene-frame-wrap {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+body.is-opening .live-flowers {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body.is-opening .hero-stage .scene-eyebrow,
+body.is-opening .hero-stage .scene-names,
+body.is-opening .hero-stage .scene-date {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================
+   DEKORASI BAWAH (BOTTOM-FOLIAGE.PNG)
+   ========================================= */
+.bottom-foliage-deco {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.72;
+  transform-origin: bottom center;
+  animation: foliageGentleSway 8s ease-in-out infinite;
+}
+
+/* Beri ruang bawah agar teks tidak menempel/tertabrak daun */
+.couple-section {
+  padding-bottom: clamp(110px, 32vw, 150px) !important;
+}
+
+/* Pastikan teks nama & orang tua tetap tajam di atas dekorasi */
+.couple-section .couple-info,
+.couple-section .couple-name,
+.couple-section .couple-parents {
+  position: relative;
+  z-index: 3;
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
+}
+
+@keyframes foliageGentleSway {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50%      { transform: scale(1.015) rotate(0.4deg); }
+}
+
+/* =========================================
+   PERBAIKAN GALERI: KEPALA TIDAK TERPOTONG
+   ========================================= */
+.gallery-img {
+  width: 100%;
+  height: auto !important;
+  aspect-ratio: 3 / 4;          /* Lebih tinggi mengikuti bentuk foto asli */
+  object-fit: cover;
+  object-position: center 15%;  /* Fokus ke area atas/kepala */
+  display: block;
 }

@@ -168,22 +168,12 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
 
-      if (introVideo) {
-        introVideo.currentTime = 0;
-        introVideo.play().catch(() => {
           if (heroVideo) {
-            heroVideo.classList.add("is-live", "is-finished");
-          }
-          startLiveLottie();
-          unlockScroll();
-        });
-      } else {
-        if (heroVideo) {
-          heroVideo.classList.add("is-live", "is-finished");
-        }
-        startLiveLottie();
-        unlockScroll();
+        heroVideo.classList.add("is-live", "is-finished");
       }
+      startLiveLottie();
+      unlockScroll();
+
     });
   }
 
