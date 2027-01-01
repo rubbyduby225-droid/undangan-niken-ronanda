@@ -320,33 +320,40 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-    /* =========================================
-     COUNTDOWN MENUJU 08 JANUARI 2027
-     ========================================= */
-  const targetDate = new Date("2027-01-10T08:00:00+07:00").getTime();
-  const cdDays = document.getElementById("cd-days");
-  const cdHours = document.getElementById("cd-hours");
-  const cdMins = document.getElementById("cd-mins");
-  const cdSecs = document.getElementById("cd-secs");
+/* =========================================
+   COUNTDOWN MENUJU 10 JANUARI 2027
+   ========================================= */
+const targetDate = new Date("2027-01-10T08:00:00+07:00").getTime();
+const cdDays = document.getElementById("cd-days");
+const cdHours = document.getElementById("cd-hours");
+const cdMins = document.getElementById("cd-mins");
+const cdSecs = document.getElementById("cd-secs");
 
-  if (cdDays && cdHours && cdMins && cdSecs) {
-    function updateCountdown() {
-      const now = Date.now();
-      const diff = Math.max(0, targetDate - now);
+if (cdDays && cdHours && cdMins && cdSecs) {
+  function updateCountdown() {
+    const nowDate = new Date();
+    const now = nowDate.getTime();
+    const diff = Math.max(0, targetDate - now);
 
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const m = Math.floor((diff / (1000 * 60)) % 60);
-      const s = Math.floor((diff / 1000) % 60);
+    // Hitung sisa hari kalender (misal: tgl 1 ke tgl 10 = 9 hari)
+    const todayStart = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate()).getTime();
+    const targetDayStart = new Date(2027, 0, 10).getTime(); // Bulan 0 = Januari
+    const d = Math.max(0, Math.round((targetDayStart - todayStart) / (1000 * 60 * 60 * 24)));
 
-      cdDays.textContent = String(d).padStart(2, "0");
-      cdHours.textContent = String(h).padStart(2, "0");
-      cdMins.textContent = String(m).padStart(2, "0");
-      cdSecs.textContent = String(s).padStart(2, "0");
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+    // Jam, menit, dan detik tetap berjalan menuju jam 08:00 WIB
+    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const m = Math.floor((diff / (1000 * 60)) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+
+    cdDays.textContent = String(d).padStart(2, "0");
+    cdHours.textContent = String(h).padStart(2, "0");
+    cdMins.textContent = String(m).padStart(2, "0");
+    cdSecs.textContent = String(s).padStart(2, "0");
   }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+}
+
 
     /* =========================================
      SCROLL REVEAL (ANIMASI SAAT DI-SCROLL)
